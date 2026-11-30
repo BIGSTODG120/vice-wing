@@ -298,6 +298,7 @@ Everything you need to post about it lives in [`media/`](media):
 
 | File | What it is |
 | --- | --- |
+| [`vice-wing-share-kit.zip`](media/vice-wing-share-kit.zip) | **Everything below in one 8.6 MB download** + a links sheet. |
 | [`vice-wing-deck.pdf`](media/vice-wing-deck.pdf) | 4-page 4:5 carousel/poster: cover, contents, tabs, links. Vector type, clickable URLs. |
 | [`vice-wing-linkedin.mp4`](media/vice-wing-linkedin.mp4) | 4:5 1080×1350 walkthrough cut for the LinkedIn feed. |
 | [`vice-wing-walkthrough.mp4`](media/vice-wing-walkthrough.mp4) | 16:9 1280×720 scene tour. |

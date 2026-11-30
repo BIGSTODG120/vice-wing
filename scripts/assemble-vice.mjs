@@ -14,6 +14,7 @@ const script = [
   'medals.js',
   'chaos.js',
   'contraband.js',
+  'market.js',
   'render.js',
 ]
   .map((name) => readFileSync(new URL('parts/' + name, root), 'utf8'))

@@ -1153,7 +1153,7 @@
               .filter(function (id) {
                 return typeof id === 'string'
               })
-              .slice(0, 40)
+              .slice(0, 200)
           if (typeof raw.crt === 'boolean') base.crt = raw.crt
           if (typeof raw.sound === 'boolean') base.sound = raw.sound
           if (
@@ -1174,8 +1174,23 @@
           return BIRDS[profile.bird] || BIRDS.rico
         }
 
+        // Boost tracks (late-game chop-shop lines) feed existing stats instead
+        // of inventing a formula each, so every purchase changes the game.
+        var boostMap = {}
+        function recomputeBoosts() {
+          boostMap = {}
+          for (var id in UPGRADES) {
+            var def = UPGRADES[id]
+            if (!def || !def.boosts) continue
+            var lvl = profile.shop[id] || 0
+            if (!lvl) continue
+            boostMap[def.boosts] =
+              (boostMap[def.boosts] || 0) + lvl * (def.boost || 0.5)
+          }
+        }
+
         function up(key) {
-          return profile.shop[key] || 0
+          return (profile.shop[key] || 0) + (boostMap[key] || 0)
         }
 
         // -------------------------------------------------------------- audio

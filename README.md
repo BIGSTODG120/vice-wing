@@ -72,12 +72,15 @@ reward per lap, so deep runs stay lethal.
 
 ## The Coop Chop-Shop
 
-**130 upgrade items**: 26 lines, five tiers each. Every price in the market was
-repriced upward — tier one now starts around $7,500 and the endgame parts run
-past $10,000,000. The late lines are Gunsmith, Reactive Shield, Hype Machine,
-Coin Press, Dive Computer, Boss Killer, Crate Finder, Second Wind, Interest
-Desk, Salvage Yard, Chaos Dial, Zone Charts, Ammo Belt, Aerodynamics,
-Demolition Permit and Afterburner.
+**120 chop-shop lines, 600 upgrade items** — five tiers each. The first 26 are
+the hand-written lines below (Gunsmith, Reactive Shield, Hype Machine, Chaos
+Dial, Zone Charts, Ammo Belt, Aerodynamics, Demolition Permit, Afterburner and
+the rest); the other 94 are boost parts (Yolk Works, Jet Nest, Bribe Desk, Fence
+Rates, Railgun Works...) that each feed one existing stat half a level per
+tier, so every purchase still moves the game.
+
+Prices climb all the way down the list: the cheapest kit is $7,500 and the last
+prototype tier of the final line is **over $160,000,000**.
 
 | Upgrade | Effect | Tier 1 → Tier 5 |
 | --- | --- | --- |
@@ -113,10 +116,11 @@ Don Corvus $1,950,000, and the last birds in the roster reach $13,000,000.
 
 ## The Posse
 
-Hire wingmen who fly with you for the whole run — all three can be active at
-once. The Gunner fires homing bursts, the Medic patches a wing every 16
-seconds, and the Lookout adds +15% to every payout. They peel off when a
-hostile round gets close and rejoin a few seconds later.
+**120 hireable wingmen**, priced from $465,000 up to roughly $136,000,000. The
+six cheapest hired birds physically fly with you — Gunners fire homing bursts,
+Medics patch a wing every 16 seconds, Lookouts add to every payout — and the
+rest of the payroll pays 2% of your take each instead of crowding the screen.
+Flyers peel off when a hostile round gets close and rejoin a few seconds later.
 
 | Crew | Role | Price |
 | --- | --- | --- |
@@ -126,9 +130,9 @@ hostile round gets close and rejoin a few seconds later.
 
 ## Contraband locker
 
-Twenty one-run items in their own Black Market tab. Each purchase is armed
-immediately and burned at the next launch, so they stack into a single absurd
-run: a Rigged Cage (+2 wings), a Briefcase of Bribes (half heat), the Hit List
+**120 one-run items**, sorted cheapest first, from $240,000 to roughly
+$480,000,000. Each purchase is armed immediately and burned at the next launch,
+so they stack into a single absurd run: a Rigged Cage (+2 wings), a Briefcase of Bribes (half heat), the Hit List
 (three stars, +80% pay), a Golden Parachute, a Nitro Drum, a Smoke Machine
 (dock fog), a Storm Cell, a Supply Drop (three crates at launch), a Back-Alley
 Clinic revive, a Riot Kit (chaos ×3), a Plate Carrier, a Vault Key (double pay,
@@ -157,9 +161,9 @@ and the Black Gala switch it off entirely.
 
 ## Medals
 
-Twenty-six lifetime medals track runs, banked cash, towers flattened, barrels
+**120 lifetime medals** track runs, banked cash, towers flattened, barrels
 detonated, bosses, ultimates, best chain, best distance, best zone, chaos
-events, five-star heat and a full posse. The medal board lives in the Black Market, and unlocks pop a toast
+events, five-star heat, single-run paydays and a full posse. The medal board lives in the Black Market, and unlocks pop a toast
 mid-run.
 
 Every bust also prints a **destruction report**: towers, shacks and signs,
@@ -168,8 +172,9 @@ barrels, pursuit units, bosses and your best chain for that run.
 ## Cheat codes
 
 Press **X** (or open the Black Market's *Cheat Codes* tab) and enter a code.
-Codes toggle, stay equipped across runs, and any number of them can be live at
-the same time. Number keys **1-8** toggle them mid-flight without pausing.
+**120 codes** ship in the list. Codes toggle, stay equipped across runs, and
+any number of them can be live at the same time. Number keys **1-8** toggle the
+first eight mid-flight without pausing.
 
 | Key | Code | Effect |
 | --- | --- | --- |

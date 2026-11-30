@@ -205,6 +205,10 @@ const hook = `
           cheat: toggleCheat,
           enterCode: enterCheat,
           tracks: function () { return Object.keys(UPGRADES).length },
+          buy: buyUpgrade,
+          up: up,
+          crewCap: function () { return CREW_FLY_MAX },
+          hireAny: hireCrew,
           codes: function () { return Object.keys(CHEATS).length },
           crater: craterRadius,
           payout: payoutMult,
@@ -353,13 +357,13 @@ try {
     String(getEl('shop-birds').children.length),
   )
   check(
-    'shop lists twenty-six upgrade tracks (130 tiers)',
-    getEl('shop-upgrades').children.length === 52,
+    'shop lists 120 upgrade tracks (600 tiers)',
+    getEl('shop-upgrades').children.length === 240,
     String(getEl('shop-upgrades').children.length),
   )
   check(
-    'shop lists seventy-two cheat codes',
-    getEl('shop-cheats').children.length === 72,
+    'shop lists 120 cheat codes',
+    getEl('shop-cheats').children.length === 120,
     String(getEl('shop-cheats').children.length),
   )
   var roster = windowStub.__vice.birds()
@@ -370,13 +374,13 @@ try {
     roster.every(function (b) { return !!b.ult }),
   )
   check(
-    'shop lists three crew members',
-    getEl('shop-crew').children.length === 3,
+    'shop lists 120 crew members',
+    getEl('shop-crew').children.length === 120,
     String(getEl('shop-crew').children.length),
   )
   check(
-    'shop lists twenty-six medals',
-    getEl('shop-medals').children.length === 26,
+    'shop lists 120 medals',
+    getEl('shop-medals').children.length === 120,
     String(getEl('shop-medals').children.length),
   )
   check(
@@ -449,8 +453,8 @@ try {
     String(vice.state().game.meters),
   )
 
-  check('twenty-six upgrade tracks are catalogued', vice.tracks() === 26)
-  check('seventy-two cheat codes are catalogued', vice.codes() === 72)
+  check('120 upgrade tracks are catalogued', vice.tracks() === 120)
+  check('120 cheat codes are catalogued', vice.codes() === 120)
   var baseCrater = vice.crater()
   vice.heal()
   var hpBefore = vice.state().game.hp
@@ -556,8 +560,8 @@ try {
 
   check('ten Leonida zones are mapped', vice.biomes() === 10, String(vice.biomes()))
   check(
-    'contraband locker lists twenty items',
-    getEl('shop-contraband').children.length === 20,
+    'contraband locker lists 120 items',
+    getEl('shop-contraband').children.length === 120,
     String(getEl('shop-contraband').children.length),
   )
   vice.fund(9000000)
@@ -575,6 +579,24 @@ try {
     'rigged cage adds two wings',
     vice.state().player.maxHp === maxHpBefore + 2,
     String(vice.state().player.maxHp) + ' vs ' + String(maxHpBefore),
+  )
+  vice.fund(90000000)
+  var payloadBefore = vice.up('payload')
+  vice.buy('xpayload_0')
+  check(
+    'boost track raises the stat it feeds',
+    vice.up('payload') > payloadBefore,
+    String(vice.up('payload')),
+  )
+  vice.hireAny('posse4')
+  vice.hireAny('posse5')
+  vice.hireAny('posse6')
+  vice.start()
+  pump(4, 16)
+  check(
+    'crew flying is capped',
+    vice.crewUnits() <= vice.crewCap(),
+    String(vice.crewUnits()),
   )
   vice.chaos('meteor')
   pump(10, 16)

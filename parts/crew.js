@@ -6,12 +6,26 @@
         var crew = []
         var shopCrew = document.getElementById('shop-crew')
 
+        // Only the cheapest six hired birds physically fly the wing; the rest
+        // of a 120-bird payroll pays a cut of every wreck instead of crowding
+        // the screen.
+        var CREW_FLY_MAX = 6
+
         function crewActive(id) {
           return profile.crew.indexOf(id) >= 0
         }
 
+        function crewRole(id) {
+          var member = CREW[id]
+          return member ? member.role : 'Gunner'
+        }
+
         function crewPayout() {
-          return crewActive('lookout') ? 1.15 : 1
+          var lookouts = 0
+          for (var i = 0; i < profile.crew.length; i++)
+            if (crewRole(profile.crew[i]) === 'Lookout') lookouts++
+          var payroll = Math.max(0, profile.crew.length - CREW_FLY_MAX) * 0.02
+          return 1 + Math.min(3, payroll) + Math.min(0.45, lookouts * 0.03)
         }
 
         function hireCrew(id) {
@@ -31,6 +45,7 @@
         function spawnCrew() {
           crew.length = 0
           for (var i = 0; i < CREW_ORDER.length; i++) {
+            if (crew.length >= CREW_FLY_MAX) break
             var id = CREW_ORDER[i]
             if (!crewActive(id)) continue
             crew.push({
@@ -70,14 +85,15 @@
             if (c.downT > 0) continue
             c.cool -= dt
             if (c.cool > 0) continue
-            if (c.id === 'medic') {
+            var role = crewRole(c.id)
+            if (role === 'Medic') {
               c.cool = 16
               if (game.hp < player.maxHp) {
                 game.hp += 1
                 spawnPopup(c.x, c.y - 20, 'PATCHED', '#9dff6b')
                 Sfx.pickup()
               }
-            } else if (c.id === 'gunner') {
+            } else if (role === 'Gunner') {
               c.cool = 0.62
               var target = nearestThreat(640)
               var bullet = spawnBullet(

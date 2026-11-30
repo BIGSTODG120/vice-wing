@@ -373,12 +373,13 @@
         function buyUpgrade(key) {
           var upgrade = UPGRADES[key]
           if (!upgrade) return
-          var level = profile.shop[key]
+          var level = profile.shop[key] || 0
           if (level >= upgrade.costs.length) return
           var cost = upgrade.costs[level]
           if (profile.cash < cost) return
           profile.cash -= cost
           profile.shop[key] = level + 1
+          recomputeBoosts()
           saveProfile()
           refreshUI()
           renderShop()

@@ -1,0 +1,234 @@
+# Vice Wing
+
+A browser arcade game: twenty furious birds tear through ten neon Leonida zones,
+dive-bomb destructible skyscrapers, chain exploding barrels, charge a rage
+ultimate, and flatten a zone boss every 1,000 meters while a five-star police
+escalation closes in. Everything — art, physics, audio — is generated in code.
+`index.html` is a complete, self-contained game (canvas, inline CSS, inline
+JavaScript, synthesized Web Audio); there are no image, font, or audio
+downloads.
+
+## Run
+
+```sh
+bun install
+bun run dev
+```
+
+Open the printed loopback URL.
+
+## Controls
+
+- **Space / click / tap** — flap.
+- **Hold** — dive-bomb: a fiery nose-dive that smashes through glass towers,
+  neon signs, and beach shacks.
+- **E / Shift / right-click / double-tap / RAGE button** — fire the equipped
+  bird's ultimate when the rage meter is full.
+- **P / Esc** — pause (also pauses when the tab loses focus).
+- **M** — switch radio station. **C** — CRT filter.
+- **X** — cheat console (pauses the run). **1-8** — toggle cheats mid-flight.
+
+## Roster & ultimates
+
+Twenty birds, ten male and ten female, each with its own stats, flight passive
+and ultimate:
+
+| Female | Passive | Ultimate |
+| --- | --- | --- |
+| Brenda the Flamingo | Magnet | Neon Eye-Beams |
+| Wanda the Seagull | Glide | Boardwalk Vacuum |
+| Queenie the Swan | Glide | Pearl Armor (heals) |
+| Roxy the Parrot | Rage | Disco Barrage |
+| Mabel the Owl | Low gravity | Silent Wings (EMP) |
+| Cleo the Crane | Glide | Concrete Drill |
+| Trixie the Roadrunner | Dive | Dust Devil |
+| Nessa the Nightingale | Rage | Final Encore (nuke) |
+| Pearl the Duck | Rich | Gullet Cannon |
+| Sable the Crow | Rich | Black Ledger |
+
+| Male | Passive | Ultimate |
+| --- | --- | --- |
+| Rico the Pigeon | Balanced | Pigeon Swarm |
+| Tank the Pelican | Heavy | Gullet Cannon |
+| Zippy the Hummingbird | Low gravity | Hyper-Caffeine |
+| Don Corvus the Raven | Rich | Golden Tommy-Gun |
+| Bruno the Buzzard | Heavy | Scrap Storm (nuke) |
+| Ace the Falcon | Dive | Missile Lock |
+| Otis the Ostrich | Heavy | Asphalt Drill |
+| Gus the Goose | Rage | Honk Swarm |
+| Rex the Eagle | Turret | Freedom Beams |
+| Gideon the Rooster | Magnet | Coop Cyclone |
+
+## Zones & bosses
+
+Ten zones, one every 1,000 meters: Ocean Drive, Starfish Island, the Leonida
+Swamps, Downtown, Port Vice, Prison Island, the Oil Rigs, Airport Mile, the
+Boneyard and Thunderhead. Each has its own sky, skyline mix and weather.
+
+A zone boss arrives on the same beat — the Flamingo Floatilla, the VCPD
+Sky-Fortress zeppelin, the Mecha-Gator Dredger and Project Icarus. Past the
+fourth they return as **MK 2, MK 3...** with 50% more hull and a 35% bigger
+reward per lap, so deep runs stay lethal.
+
+## The Coop Chop-Shop
+
+**130 upgrade items**: 26 lines, five tiers each. Every price in the market was
+repriced upward — tier one now starts around $7,500 and the endgame parts run
+past $10,000,000. The late lines are Gunsmith, Reactive Shield, Hype Machine,
+Coin Press, Dive Computer, Boss Killer, Crate Finder, Second Wind, Interest
+Desk, Salvage Yard, Chaos Dial, Zone Charts, Ammo Belt, Aerodynamics,
+Demolition Permit and Afterburner.
+
+| Upgrade | Effect | Tier 1 → Tier 5 |
+| --- | --- | --- |
+| Dive-Bomb Payload | Crater size, napalm, cluster eggs, mini-nuke | $10,500 → $2,200,000 |
+| Wing Thrusters | Dive recovery, trail heat, flap power | $9,500 → $2,050,000 |
+| Armor Plating | Wings, hit points, round deflection | $13,000 → $2,625,000 |
+| Heist Magnet | Cash magnetism and destruction multipliers | $7,500 → $1,725,000 |
+| Rage Meter | Rage gain and combo grace | $16,000 → $2,950,000 |
+| Wingman Turrets | Automatic turret cadence and homing | $20,500 → $3,700,000 |
+| Police Scanner | Slower heat gain, faster cool-down | $17,500 → $3,150,000 |
+| Laundry & Fencing | Up to +60% payout on every wreck | $24,000 → $4,375,000 |
+| Contraband Luck | Faster crates, better loot | $12,500 → $2,750,000 |
+| Black Clinic | Unlicensed mid-flight wing repairs | $29,000 → $5,125,000 |
+| Gunsmith | Hotter rounds, harder boss hits | $35,000 → $6,000,000 |
+| Reactive Shield | Invulnerability and round deflection | $40,000 → $6,500,000 |
+| Hype Machine | Longer chains, higher ceiling | $30,000 → $5,500,000 |
+| Coin Press | Bigger stamped coin values | $25,000 → $4,625,000 |
+| Dive Computer | Heavier dives, cleaner pull-outs | $37,500 → $6,250,000 |
+| Boss Killer | Extra damage to every zone boss | $45,000 → $7,000,000 |
+| Crate Finder | More crates, better loot inside | $27,500 → $5,000,000 |
+| Second Wind | Refuses one fatal hit per run | $65,000 → $8,000,000 |
+| Interest Desk | A cut of every banked run | $50,000 → $7,500,000 |
+| Salvage Yard | Scrap value on barrels and wrecks | $32,500 → $5,625,000 |
+| Chaos Dial | Chaos events arrive sooner, wrecks pay more | $60,000 → $9,000,000 |
+| Zone Charts | Fly deeper into Leonida, further per meter | $75,000 → $10,500,000 |
+| Ammo Belt | Longer minigun runs from every crate | $50,000 → $7,600,000 |
+| Aerodynamics | Harder flap, tighter recovery | $42,000 → $6,600,000 |
+| Demolition Permit | Barrel chains reach further and hit harder | $58,000 → $8,600,000 |
+| Afterburner | Raw top speed on top of everything else | $64,000 → $9,500,000 |
+
+Birds were repriced with them: Brenda $105,000, Tank $320,000, Zippy $790,000,
+Don Corvus $1,950,000, and the last birds in the roster reach $13,000,000.
+
+## The Posse
+
+Hire wingmen who fly with you for the whole run — all three can be active at
+once. The Gunner fires homing bursts, the Medic patches a wing every 16
+seconds, and the Lookout adds +15% to every payout. They peel off when a
+hostile round gets close and rejoin a few seconds later.
+
+| Crew | Role | Price |
+| --- | --- | --- |
+| Mack the Magpie | Gunner | $465,000 |
+| Sister Sparrow | Medic | $850,000 |
+| Echo the Owl | Lookout | $1,300,000 |
+
+## Contraband locker
+
+Twenty one-run items in their own Black Market tab. Each purchase is armed
+immediately and burned at the next launch, so they stack into a single absurd
+run: a Rigged Cage (+2 wings), a Briefcase of Bribes (half heat), the Hit List
+(three stars, +80% pay), a Golden Parachute, a Nitro Drum, a Smoke Machine
+(dock fog), a Storm Cell, a Supply Drop (three crates at launch), a Back-Alley
+Clinic revive, a Riot Kit (chaos ×3), a Plate Carrier, a Vault Key (double pay,
+-1 wing), the Atlas of Leonida (start three zones deep), a Black Gala invite
+(no chaos, +25% pay), a Titanium Spine, a Power Surge, Grid Down (the run opens
+in a blackout), Gold Plating, the Deep Atlas (start five zones deep) and an
+Armada Beacon (double chaos, +30% pay).
+
+## Weather
+
+Each zone carries its own weather: clear skies over Ocean Drive, neon rain on
+Starfish Island, drifting ember ash in the swamps, and an electric storm with
+lightning flashes downtown, and dock fog rolling through Port Vice. Weather is
+cosmetic but changes the read of every skyline; the Fog Bank and Storm Cell
+contraband and the `FOGBANK` / `STORMFRONT` codes force it on demand.
+
+## Chaos events
+
+Every 20-32 seconds the run rolls a city-wide chaos event: **Meteor Shower**
+(meteors crater the skyline), **Gold Rush** (coins rain), **Supply Drop** (three
+crates at once), **Cop Swarm**, **City Blackout** (the screen goes dark around
+you), **City Quake** (buildings shed floors) and **Double Trouble** (+60% pay).
+The active event is called out on the HUD with a countdown. Chaos Dial tiers,
+the Riot Kit contraband and the `METEOR` code speed the timer up; `CALMSKIES`
+and the Black Gala switch it off entirely.
+
+## Medals
+
+Twenty-six lifetime medals track runs, banked cash, towers flattened, barrels
+detonated, bosses, ultimates, best chain, best distance, best zone, chaos
+events, five-star heat and a full posse. The medal board lives in the Black Market, and unlocks pop a toast
+mid-run.
+
+Every bust also prints a **destruction report**: towers, shacks and signs,
+barrels, pursuit units, bosses and your best chain for that run.
+
+## Cheat codes
+
+Press **X** (or open the Black Market's *Cheat Codes* tab) and enter a code.
+Codes toggle, stay equipped across runs, and any number of them can be live at
+the same time. Number keys **1-8** toggle them mid-flight without pausing.
+
+| Key | Code | Effect |
+| --- | --- | --- |
+| 1 | `IDDQD` | God mode — wings never break |
+| 2 | `FURYBIRD` | Infinite rage, ultimate always ready |
+| 3 | `LOADSOFCASH` | Double payout on everything |
+| 4 | `NOPOLICE` | Wanted meter never climbs |
+| 5 | `BIGBIRD` | Double-size dive craters |
+| 6 | `MOONWALK` | Moon gravity |
+| 7 | `BULLETTIME` | World runs at 30% speed |
+| 8 | `GUNSHIP` | Infinite minigun |
+| — | `GLASSBIRD` | One wing, triple payout |
+| — | `TINYBIRD` | 65% hitbox |
+| — | `BIGWINGS` | Four extra wings |
+| — | `RAPIDFIRE` | Turrets cycle 3x faster |
+| — | `MAGNETISM` | Every coin crawls to you |
+| — | `SPEEDDEMON` | 40% faster city |
+| — | `RAINBOW` | Rainbow exhaust wake |
+| — | `LASEREYES` | Automatic eye-beams |
+
+The first eight also map to keys **1-8**; all sixty are available from the
+console and the market tab. The other 44 are stackable modifiers — gravity,
+speed, heat, crater, wings, turret cadence, coin value, crate cadence, weather
+locks and instant wanted levels — including `ZEROG`, `OVERDRIVE`, `TRUSTFUND`,
+`PAWNSTAR`, `BUBBLEBIRD`, `IRONWINGS`, `MOUSEBIRD`, `BIGUNIT`, `NUKEBIRD`,
+`GATLING`, `DEATHRAY`, `COINSTORM`, `STORMFRONT`, `MONSOON`, `ASHES`,
+`PANICBUTTON`, `CLEANHEAT`, `HEATWAVE`, `LUCKYBIRD`, `UNLUCKY`, `FRAGILE`,
+`RAGEMODE`, `FURYWING`, `GUNWING`, `SKYHIGH`, `LOWRIDER`, `CASHOUT`,
+`HIGHROLLER`, `STEALTH`, `NOFLY`, `CITYHALL`, `MINITOWN`, `GLOWBIRD`,
+`NEONBIRD`, `ZENMODE`, `MAYHEM`, `PINPRICK`, `ANVIL`, `METROPOLIS`, `TOURIST`,
+`BRICKBIRD`, `FEATHERWEIGHT`, `SUNDAYDRIVE` and `PEASHOOTER`.
+
+## Rules
+
+- Hitting an obstacle costs a wing; armor plating adds wings and can deflect
+  rounds. Losing every wing ends the run.
+- Destruction earns property damage dollars, multiplied by the combo chain,
+  wanted stars, the heist magnet and Don Corvus's gold mode.
+- Red barrels explode and chain. Weapon crates grant a minigun, a sonic
+  screech, or cluster eggs.
+- The wanted meter rises with destruction. One star sends cruisers, two adds
+  armored vans, three adds helicopters, four adds snipers and gunships, and
+  five brings fighter jets and orbital strikes.
+
+Best damage, cash, owned birds, shop levels and equipped cheats are stored
+locally.
+
+## Verify
+
+```sh
+bun run typecheck
+bun test tests
+bun run build
+node scripts/assemble-vice.mjs
+node scripts/check-vice-runtime.mjs
+```
+
+`parts/` holds the editable sources; `node scripts/assemble-vice.mjs` rebuilds
+`index.html`. The repository still contains the template's Worker, optional
+Freebuff auth, and D1 leaderboard code (`src/worker/index.ts`,
+`src/game/physics.ts`, `tests/`) so the build and checks stay wired up for
+deployment. The Vice Wing page itself does not use those endpoints.

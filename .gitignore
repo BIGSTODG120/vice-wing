@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.freebuff/
+.cloud-attachments/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

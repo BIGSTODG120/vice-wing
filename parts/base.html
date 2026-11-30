@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#120621" />
+    <meta
+      name="description"
+      content="Vice Wing — a destructible GTA-style arcade flight through four Leonida zones. Dive-bomb voxel skyscrapers, fire a rage ultimate, dodge a five-star police escalation, and flatten four zone bosses."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Vice Wing</title>
+    <style>
+      :root {
+        --pink: #ff2f92;
+        --cyan: #39e6ff;
+        --gold: #ffc24b;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0418;
+        color: #fff;
+        font-family: var(--sans);
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      #game {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      #fx {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0.78;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.22) 0 1px,
+            rgba(0, 0, 0, 0) 1px 3px
+          ),
+          radial-gradient(
+            130% 100% at 50% 42%,
+            rgba(0, 0, 0, 0) 45%,
+            rgba(4, 0, 12, 0.74) 100%
+          );
+        transition: opacity 0.25s;
+      }
+      body.no-crt #fx {
+        display: none;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        padding: max(14px, env(safe-area-inset-top)) 14px
+          max(14px, env(safe-area-inset-bottom));
+        pointer-events: none;
+        overflow: auto;
+      }
+      #overlay[hidden] {
+        display: none;
+      }
+      .card {
+        pointer-events: auto;
+        width: min(440px, 100%);
+        max-height: calc(100dvh - 28px);
+        overflow: auto;
+        padding: clamp(18px, 4vw, 30px);
+        text-align: center;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 88, 176, 0.4);
+        background: linear-gradient(
+          180deg,
+          rgba(32, 9, 55, 0.94),
+          rgba(13, 4, 26, 0.97)
+        );
+        box-shadow:
+          inset 0 0 0 1px rgba(57, 230, 255, 0.1),
+          0 26px 70px rgba(0, 0, 0, 0.6),
+          0 0 70px rgba(255, 47, 146, 0.22);
+        backdrop-filter: blur(10px);
+        animation: rise 0.34s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .card[hidden] {
+        display: none;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #7ce7ff;
+        opacity: 0.9;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font: 900 clamp(36px, 9vw, 54px) / 0.92 var(--sans);
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+        background: linear-gradient(
+          100deg,
+          #fff 0%,
+          #ffd27a 38%,
+          #ff2f92 72%,
+          #a759ff 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 24px rgba(255, 47, 146, 0.45));
+      }
+      h2 {
+        margin: 0;
+        font: 900 clamp(30px, 7.4vw, 42px) / 1 var(--sans);
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: #ff5fa8;
+        text-shadow: 0 0 28px rgba(255, 47, 146, 0.6);
+      }
+      h3 {
+        margin: 20px 0 8px;
+        font: 800 10px/1 var(--mono);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #7ce7ff;
+        text-align: left;
+      }
+      .lede {
+        margin: 12px 0 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #f0d6ec;
+      }
+      .pilotline {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 0 14px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(255, 255, 255, 0.045);
+        font: 600 10.5px/1.3 var(--mono);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgba(255, 214, 236, 0.7);
+        text-align: left;
+      }
+      .pilotline b {
+        color: #ffd27a;
+        font-weight: 800;
+      }
+      .keys {
+        list-style: none;
+        margin: 0 0 16px;
+        padding: 11px 13px;
+        display: grid;
+        gap: 8px;
+        text-align: left;
+        font-size: 11.5px;
+        color: #e7cfe9;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .keys li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .keys span {
+        opacity: 0.85;
+      }
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 7px;
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 0.04em;
+        color: #fff;
+        white-space: nowrap;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.09);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+      }
+      .play {
+        width: 100%;
+        min-height: 50px;
+        border: 0;
+        border-radius: 14px;
+        font: 800 13px/1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #22040f;
+        cursor: pointer;
+        background: linear-gradient(180deg, #ffe08a, #ffbf3c 45%, #ff8a3c);
+        box-shadow:
+          0 6px 0 #a8340f,
+          0 14px 30px rgba(255, 90, 60, 0.32);
+        transition:
+          transform 0.12s,
+          box-shadow 0.12s;
+      }
+      .play:hover {
+        transform: translateY(-1px);
+      }
+      .play:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 2px 0 #a8340f,
+          0 6px 14px rgba(255, 90, 60, 0.3);
+      }
+      .play:focus-visible,
+      .ghost:focus-visible,
+      .hudbtn:focus-visible {
+        outline: 2px solid #7ef3ff;
+        outline-offset: 3px;
+      }
+      .row-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .ghost {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid rgba(126, 243, 255, 0.28);
+        background: rgba(126, 243, 255, 0.07);
+        color: #bff6ff;
+        font: 700 10px/1.2 var(--mono);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .ghost:hover {
+        background: rgba(126, 243, 255, 0.14);
+      }
+      .ghost[hidden] {
+        display: none;
+      }
+      .best {
+        margin: 12px 0 0;
+        font: 600 10.5px/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 214, 236, 0.62);
+      }
+      .best b {
+        margin-left: 6px;
+        color: #ffd27a;
+        font-weight: 800;
+      }
+      .total {
+        margin: 8px 0 2px;
+        font: 900 clamp(30px, 7.6vw, 44px) / 1 var(--mono);
+        color: #ffe08a;
+        text-shadow: 0 0 30px rgba(255, 190, 60, 0.5);
+      }
+      .sub {
+        margin: 0;
+        font: 600 10.5px/1.4 var(--mono);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: rgba(255, 214, 236, 0.55);
+      }
+      #panel-over .play {
+        margin-top: 12px;
+      }
+      #mugshot {
+        display: block;
+        width: min(240px, 78%);
+        margin: 12px auto 4px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      #mugshot[hidden] {
+        display: none;
+      }
+      #hud-buttons {
+        position: fixed;
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 4;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        max-width: 76vw;
+      }
+      .hudbtn {
+        padding: 8px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(57, 230, 255, 0.32);
+        background: rgba(10, 3, 20, 0.58);
+        color: #9ff0ff;
+        font: 700 9px/1 var(--mono);
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        white-space: nowrap;
+      }
+      .hudbtn[aria-pressed='false'] {
+        color: #ff8ab8;
+        border-color: rgba(255, 79, 140, 0.36);
+      }
+      .hudbtn:hover {
+        background: rgba(20, 8, 36, 0.8);
+      }
+      #play-hint {
+        position: fixed;
+        left: 50%;
+        bottom: max(58px, calc(env(safe-area-inset-bottom) + 58px));
+        z-index: 2;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 14px;
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #ffe1f2;
+        white-space: nowrap;
+        pointer-events: none;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 143, 198, 0.24);
+        background: rgba(10, 3, 20, 0.5);
+        opacity: 0;
+        transition: opacity 0.45s;
+      }
+      #play-hint.show {
+        opacity: 1;
+      }
+      #play-hint b {
+        color: #7ef3ff;
+      }
+      #play-hint i {
+        width: 1px;
+        height: 11px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+      #shop {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        padding: 14px;
+        background: rgba(5, 1, 12, 0.7);
+        backdrop-filter: blur(4px);
+        overflow: auto;
+      }
+      #shop[hidden] {
+        display: none;
+      }
+      .shop-card {
+        width: min(480px, 100%);
+        text-align: left;
+      }
+      .shop-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .shop-head .ghost {
+        flex: 0 0 auto;
+      }
+      .shop-cash {
+        margin: 10px 0 0;
+        font: 600 11px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 214, 236, 0.65);
+      }
+      .shop-cash b {
+        color: #ffd27a;
+      }
+      .shop-list {
+        display: grid;
+        gap: 7px;
+      }
+      .shop-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.035);
+      }
+      .shop-item.equipped {
+        border-color: rgba(255, 194, 75, 0.4);
+        background: rgba(255, 194, 75, 0.08);
+      }
+      .shop-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .shop-name {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font: 700 12px/1.2 var(--sans);
+        color: #fff;
+        flex-wrap: wrap;
+      }
+      .shop-tag {
+        font: 700 8px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #7ce7ff;
+        border: 1px solid rgba(126, 243, 255, 0.35);
+        border-radius: 999px;
+        padding: 3px 6px;
+      }
+      .shop-blurb {
+        margin: 4px 0 0;
+        font-size: 10.5px;
+        line-height: 1.35;
+        color: rgba(255, 214, 236, 0.62);
+      }
+      .pips {
+        display: inline-flex;
+        gap: 3px;
+        margin-left: 4px;
+        vertical-align: middle;
+      }
+      .pips i {
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .pips i.on {
+        background: #ffc24b;
+        box-shadow: 0 0 6px rgba(255, 194, 75, 0.7);
+      }
+      .shop-group {
+        margin: 10px 0 2px;
+        font: 800 8.5px/1 var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(126, 231, 255, 0.75);
+      }
+      .shop-tabs {
+        display: flex;
+        gap: 6px;
+        margin: 12px 0 6px;
+        flex-wrap: wrap;
+      }
+      .shop-tab {
+        flex: 1 1 auto;
+        padding: 8px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(255, 225, 242, 0.7);
+        font: 700 9px/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .shop-tab.on {
+        color: #2a1a02;
+        background: var(--gold);
+        border-color: var(--gold);
+      }
+      .shop-note {
+        margin: 8px 0 0;
+        font-size: 10px;
+        line-height: 1.4;
+        color: rgba(255, 214, 236, 0.55);
+      }
+      .shop-note b {
+        color: #7ef3ff;
+      }
+      .cheat-code {
+        font: 700 8.5px/1 var(--mono);
+        letter-spacing: 0.1em;
+        color: #ffd27a;
+        border: 1px dashed rgba(255, 194, 75, 0.5);
+        border-radius: 4px;
+        padding: 3px 5px;
+      }
+      .cheat-entry {
+        display: flex;
+        gap: 6px;
+        margin: 9px 0 0;
+      }
+      .cheat-entry input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 10px;
+        border-radius: 9px;
+        border: 1px solid rgba(126, 243, 255, 0.28);
+        background: rgba(6, 10, 20, 0.75);
+        color: #7ef3ff;
+        font: 700 11px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        outline: none;
+      }
+      .cheat-entry input::placeholder {
+        color: rgba(126, 243, 255, 0.35);
+      }
+      .cheat-entry input:focus {
+        border-color: #7ef3ff;
+        box-shadow: 0 0 0 2px rgba(126, 243, 255, 0.15);
+      }
+      .cheat-feedback {
+        min-height: 14px;
+        margin: 6px 0 2px;
+        font: 700 9px/1.4 var(--mono);
+        letter-spacing: 0.08em;
+        color: #9dff6b;
+      }
+      #cheats {
+        position: fixed;
+        inset: 0;
+        z-index: 6;
+        display: grid;
+        place-items: center;
+        padding: 14px;
+        background: rgba(5, 1, 12, 0.8);
+        backdrop-filter: blur(5px);
+        overflow: auto;
+      }
+      #cheats[hidden] {
+        display: none;
+      }
+      .cheat-card {
+        width: min(520px, 100%);
+        text-align: left;
+      }
+      #cheat-chip {
+        position: fixed;
+        left: 50%;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        z-index: 4;
+        max-width: 94vw;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 194, 75, 0.4);
+        background: rgba(12, 4, 22, 0.72);
+        color: #ffd27a;
+        font: 700 8.5px/1 var(--mono);
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+      }
+      #cheat-chip[hidden] {
+        display: none;
+      }
+      .report {
+        display: grid;
+        gap: 4px;
+        margin: 12px 0 2px;
+        padding: 10px 12px;
+        text-align: left;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 194, 75, 0.18);
+        background: rgba(255, 194, 75, 0.05);
+      }
+      .report:empty {
+        display: none;
+      }
+      .report-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font: 600 10px/1.35 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 214, 236, 0.66);
+      }
+      .report-row b {
+        color: #ffd27a;
+        font-weight: 800;
+      }
+      .medal-toast {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        left: 50%;
+        z-index: 7;
+        max-width: min(440px, 92vw);
+        padding: 10px 16px;
+        transform: translate(-50%, -16px);
+        border-radius: 999px;
+        border: 1px solid rgba(255, 194, 75, 0.55);
+        background: rgba(18, 6, 30, 0.92);
+        box-shadow: 0 0 28px rgba(255, 194, 75, 0.32);
+        color: #ffe6a8;
+        font: 700 9.5px/1.4 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-align: center;
+        opacity: 0;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      .medal-toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .medal-toast[hidden] {
+        display: none;
+      }
+      .hudbtn.ult {
+        border-color: rgba(255, 194, 75, 0.45);
+        color: #ffd27a;
+      }
+      .hudbtn.ult.ready {
+        color: #2a1a02;
+        background: #ffc24b;
+        box-shadow: 0 0 18px rgba(255, 194, 75, 0.55);
+      }
+      .buy {
+        flex: 0 0 auto;
+        min-width: 74px;
+        padding: 8px 9px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 194, 75, 0.45);
+        background: rgba(255, 194, 75, 0.12);
+        color: #ffd27a;
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 0.05em;
+        cursor: pointer;
+      }
+      .buy:hover {
+        background: rgba(255, 194, 75, 0.22);
+      }
+      .buy[disabled] {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .buy.equipped {
+        border-color: #ffc24b;
+        background: #ffc24b;
+        color: #2a1a02;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 420px) {
+        .lede {
+          display: none;
+        }
+        .keys {
+          font-size: 10.5px;
+          gap: 6px;
+        }
+        #play-hint {
+          font-size: 8.5px;
+          gap: 6px;
+          padding: 7px 10px;
+        }
+        .hudbtn {
+          font-size: 8px;
+          padding: 7px 8px;
+        }
+      }
+      @media (max-width: 360px) {
+        .hudbtn {
+          padding: 6px;
+          letter-spacing: 0;
+        }
+      }
+      @media (max-height: 620px) {
+        .lede {
+          display: none;
+        }
+        .keys {
+          margin-bottom: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card {
+          animation: none;
+        }
+        #play-hint,
+        #fx {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="game"
+      aria-label="Vice Wing arcade game. Space or click to flap; hold to dive-bomb; E fires the ultimate at full rage. M switches radio, C toggles CRT, P pauses."
+    ></canvas>
+    <div id="fx" aria-hidden="true"></div>
+    <div id="play-hint" aria-hidden="true">
+      <b>Space / Click</b> flap <i></i> <b>Hold</b> dive-bomb <i></i>
+      <b>E</b> ultimate
+    </div>
+
+    <div id="hud-buttons">
+      <button
+        id="btn-ult"
+        class="hudbtn ult"
+        type="button"
+        aria-label="Trigger bird ultimate when the rage meter is full"
+      >
+        RAGE 0%
+      </button>
+      <button id="btn-sfx" class="hudbtn" type="button" aria-pressed="true">
+        SFX ON
+      </button>
+      <button id="btn-radio" class="hudbtn" type="button">RADIO · WAVE 106</button>
+      <button id="btn-crt" class="hudbtn" type="button" aria-pressed="true">
+        CRT ON
+      </button>
+      <button
+        id="btn-cheats"
+        class="hudbtn"
+        type="button"
+        aria-label="Open the cheat console"
+      >
+        CHEATS
+      </button>
+    </div>
+
+    <div id="overlay">
+      <section class="card" id="panel-menu">
+        <p class="eyebrow">Leonida · Sunset · 1986</p>
+        <h1>Vice Wing</h1>
+        <p class="lede">
+          Five furious birds versus four Leonida zones. Dive-bomb voxel
+          skyscrapers, chain barrels, charge your rage ultimate, and survive
+          the five-star lockdown all the way to the zone boss.
+        </p>
+        <div class="pilotline">
+          <span>Pilot <b id="menu-bird">Rico the Pigeon</b></span>
+          <span>Wallet <b id="menu-cash">$0</b></span>
+        </div>
+        <ul class="keys">
+          <li><kbd>Space</kbd><kbd>Click</kbd><span>flap upward</span></li>
+          <li><kbd>Hold</kbd><span>dive-bomb into a fiery nose-dive</span></li>
+          <li>
+            <kbd>E</kbd><kbd>Click</kbd><span>ultimate at full rage</span>
+          </li>
+          <li>
+            <kbd>M</kbd><span>radio</span><kbd>C</kbd><span>CRT</span>
+            <kbd>P</kbd><span>pause</span>
+          </li>
+          <li>
+            <kbd>X</kbd><span>cheat console</span><kbd>1-8</kbd>
+            <span>toggle cheats</span>
+          </li>
+        </ul>
+        <button class="play" id="btn-start" type="button">
+          Start the rampage
+        </button>
+        <div class="row-buttons">
+          <button class="ghost" id="btn-shop" type="button">
+            Black Market
+          </button>
+        </div>
+        <p class="best">Best damage <b data-best>$0</b></p>
+      </section>
+
+      <section class="card" id="panel-over" hidden>
+        <p class="eyebrow" id="over-eyebrow">Busted</p>
+        <h2>Busted</h2>
+        <p class="total" id="final-score">$0</p>
+        <p class="sub" id="final-note">property damage</p>
+        <div class="report" id="report" aria-label="Destruction report"></div>
+        <img
+          id="mugshot"
+          alt="VCPD busted mugshot of your bird and final score"
+          hidden
+        />
+        <div class="row-buttons">
+          <a
+            class="ghost"
+            id="download-shot"
+            download="vice-wing-mugshot.png"
+            href="#"
+          >
+            Download mugshot
+          </a>
+          <button class="ghost" id="btn-shop-over" type="button">
+            Black Market
+          </button>
+        </div>
+        <button class="play" id="btn-again" type="button">
+          Ruin the city again
+        </button>
+        <p class="best">Best damage <b data-best>$0</b></p>
+      </section>
+
+      <section class="card" id="panel-pause" hidden>
+        <p class="eyebrow">Game paused</p>
+        <h2>Heat break</h2>
+        <p class="sub">Breathe. The skyline can wait.</p>
+        <button class="play" id="btn-resume" type="button">Keep flying</button>
+      </section>
+    </div>
+
+    <div id="shop" hidden>
+      <section class="card shop-card" role="dialog" aria-label="Black Market">
+        <div class="shop-head">
+          <h2>Black Market</h2>
+          <button class="ghost" id="btn-shop-close" type="button">Close</button>
+        </div>
+        <p class="shop-cash">Wallet <b id="shop-cash">$0</b></p>
+        <p class="shop-note">
+          Leonida street prices · no refunds, no receipts.
+        </p>
+        <div class="shop-tabs" role="tablist" aria-label="Black Market sections">
+          <button
+            class="shop-tab on"
+            id="tab-birds"
+            type="button"
+            role="tab"
+            aria-selected="true"
+          >
+            Birds
+          </button>
+          <button
+            class="shop-tab"
+            id="tab-upgrades"
+            type="button"
+            role="tab"
+          >
+            Chop-Shop
+          </button>
+          <button class="shop-tab" id="tab-crew" type="button" role="tab">
+            Crew
+          </button>
+          <button class="shop-tab" id="tab-cheats" type="button" role="tab">
+            Cheats
+          </button>
+          <button class="shop-tab" id="tab-medals" type="button" role="tab">
+            Medals
+          </button>
+          <button class="shop-tab" id="tab-contraband" type="button" role="tab">
+            Contraband
+          </button>
+        </div>
+        <div class="shop-panel" id="shop-panel-birds">
+          <h3>Birds</h3>
+          <div class="shop-list" id="shop-birds"></div>
+        </div>
+        <div class="shop-panel" id="shop-panel-upgrades" hidden>
+          <h3>The Coop Chop-Shop</h3>
+          <div class="shop-list" id="shop-upgrades"></div>
+        </div>
+        <div class="shop-panel" id="shop-panel-crew" hidden>
+          <h3>The Posse</h3>
+          <p class="shop-note">
+            Hired birds fly with you every run, all at once. The Gunner shoots,
+            the Medic patches wings, the Lookout fences loot.
+          </p>
+          <div class="shop-list" id="shop-crew"></div>
+        </div>
+        <div class="shop-panel" id="shop-panel-medals" hidden>
+          <h3>Medal Board</h3>
+          <p class="shop-note">
+            Lifetime records, kept in the save. Earned medals stay forever.
+          </p>
+          <div class="shop-list" id="shop-medals"></div>
+        </div>
+        <div class="shop-panel" id="shop-panel-contraband" hidden>
+          <h3>Contraband Locker</h3>
+          <p class="shop-note">
+            One-run gear. Everything you buy is armed right away and burned on
+            your next launch, so stack as much as you can afford.
+          </p>
+          <div class="shop-list" id="shop-contraband"></div>
+        </div>
+        <div class="shop-panel" id="shop-panel-cheats" hidden>
+          <h3>Cheat Codes</h3>
+          <p class="shop-note">
+            Type a code, or press <b>X</b> mid-run for the console. Switch on
+            as many as you like — they all stay equipped at once.
+          </p>
+          <div class="cheat-entry">
+            <input
+              id="cheat-shop-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="TYPE A CODE"
+              aria-label="Cheat code"
+            />
+            <button class="buy" id="btn-cheat-shop" type="button">RUN</button>
+          </div>
+          <p class="cheat-feedback" id="cheat-shop-feedback"></p>
+          <div class="shop-list" id="shop-cheats"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="cheats" hidden>
+      <section
+        class="card cheat-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cheat console"
+      >
+        <div class="shop-head">
+          <h2>Cheat Console</h2>
+          <button class="ghost" id="btn-cheat-close" type="button">
+            Resume
+          </button>
+        </div>
+        <p class="shop-note">
+          Codes stay equipped forever once switched on. Number keys
+          <b>1-8</b> toggle them in-flight, all at the same time.
+        </p>
+        <div class="cheat-entry">
+          <input
+            id="cheat-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="TYPE A CODE"
+            aria-label="Cheat code"
+          />
+          <button class="buy" id="btn-cheat-run" type="button">RUN</button>
+        </div>
+        <p class="cheat-feedback" id="cheat-feedback"></p>
+        <div class="shop-list" id="cheat-list"></div>
+      </section>
+    </div>
+
+    <div id="cheat-chip" hidden></div>
+    <div id="medal-toast" class="medal-toast" hidden role="status"></div>
+
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <script>
+<!--GAME_SCRIPT-->
+    </script>
+  </body>
+</html>

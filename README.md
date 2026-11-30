@@ -7,9 +7,13 @@
 A browser arcade game in a single HTML file. Canvas, Web Audio, zero image,
 font or audio downloads. Fly it, wreck it, fence the proceeds.
 
-[**▶ PLAY IT NOW**](https://bigstodg120.github.io/vice-wing/) ·
+[**▶ PLAY IT IN YOUR BROWSER**](https://bigstodg120.github.io/vice-wing/) ·
 [Production build](https://vicewing.freebuff.site/) ·
-[**Watch the 40-second walkthrough**](media/vice-wing-walkthrough.mp4)
+[**Walkthrough**](media/vice-wing-walkthrough.mp4) ·
+[Share kit PDF](media/vice-wing-deck.pdf)
+
+**No download, no install, no account.** The link above is the whole game —
+GitHub Pages serves `index.html` straight off `main`.
 
 [![Vice Wing walkthrough](media/walkthrough-poster.jpg)](media/vice-wing-walkthrough.mp4)
 
@@ -51,6 +55,11 @@ seconds, 1280×720, silent, 30 fps.
 | 0:28 | Medal Board — 120 lifetime records |
 | 0:32 | Busted: three stars, a destruction report and a mugshot |
 | 0:36 | Where to play |
+
+There is also a **4:5 cut for LinkedIn** —
+[`media/vice-wing-linkedin.mp4`](media/vice-wing-linkedin.mp4), 1080×1350,
+33 seconds, captioned, silent — built from the same scenes with big type and
+each section's accent colour.
 
 ## Why it exists
 
@@ -282,6 +291,20 @@ and `PEASHOOTER`.
 
 Best damage, cash, owned birds, shop levels, crew, contraband and equipped
 cheats are stored locally.
+
+## Share kit
+
+Everything you need to post about it lives in [`media/`](media):
+
+| File | What it is |
+| --- | --- |
+| [`vice-wing-deck.pdf`](media/vice-wing-deck.pdf) | 4-page 4:5 carousel/poster: cover, contents, tabs, links. Vector type, clickable URLs. |
+| [`vice-wing-linkedin.mp4`](media/vice-wing-linkedin.mp4) | 4:5 1080×1350 walkthrough cut for the LinkedIn feed. |
+| [`vice-wing-walkthrough.mp4`](media/vice-wing-walkthrough.mp4) | 16:9 1280×720 scene tour. |
+| [`vice-wing-hero-1920.png`](media/vice-wing-hero-1920.png) | 1920×1080 gameplay still, free to use anywhere. |
+| [`walkthrough-poster.jpg`](media/walkthrough-poster.jpg) | Thumbnail frame. |
+
+![Vice Wing gameplay at 1920x1080](media/vice-wing-hero-1920.png)
 
 ## Where it is hosted
 

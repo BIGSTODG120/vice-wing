@@ -61,6 +61,26 @@ There is also a **4:5 cut for LinkedIn** —
 33 seconds, captioned, silent — built from the same scenes with big type and
 each section's accent colour.
 
+## Screenshots
+
+All captured from the live build, nothing staged.
+
+**Ocean Drive, three stars, an air strike inbound** —
+![Vice Wing gameplay over the Leonida skyline](media/screens/01-ocean-drive-air-strike.png)
+
+**The title screen** —
+![Vice Wing title screen](media/screens/02-title-screen.png)
+
+**Black Market → Birds: twenty felons, ten male and ten female** —
+![Bird select screen](media/screens/03-black-market-birds.png)
+
+**The Coop Chop-Shop, before and after a few upgrades** —
+![Chop-shop, nothing bought yet](media/screens/04-chop-shop-fresh.png)
+![Chop-shop after upgrades](media/screens/05-chop-shop-upgraded.png)
+
+**Black Market → Crew: the Posse, 120 hired wings** —
+![The Posse crew list](media/screens/06-black-market-posse.png)
+
 ## Why it exists
 
 A love letter to **Vice City** and to the **GTA VI** trailer that made a whole
@@ -304,6 +324,7 @@ Everything you need to post about it lives in [`media/`](media):
 | [`vice-wing-walkthrough.mp4`](media/vice-wing-walkthrough.mp4) | 16:9 1280×720 scene tour. |
 | [`vice-wing-hero-1920.png`](media/vice-wing-hero-1920.png) | 1920×1080 gameplay still, free to use anywhere. |
 | [`walkthrough-poster.jpg`](media/walkthrough-poster.jpg) | Thumbnail frame. |
+| [`screens/`](media/screens) | Six 1600px captures: title, gameplay, bird select, chop-shop ×2, posse. |
 
 ![Vice Wing gameplay at 1920x1080](media/vice-wing-hero-1920.png)
 

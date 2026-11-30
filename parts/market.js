@@ -914,9 +914,9 @@
 
         var EXTRA_CREW = {
           posse4: {
-            name: "Mack the Magpie",
+            name: "Mako the Magpie",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Collects shiny things, then collects the bounty on whoever took them.",
             cost: 1425000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -924,7 +924,7 @@
           posse5: {
             name: "Echo the Kite",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Hangs on thermals above the wreck and drops bandages like confetti.",
             cost: 1475000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -932,7 +932,7 @@
           posse6: {
             name: "Sister the Gull",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Reads a police scanner the way other birds read weather.",
             cost: 1550000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -940,7 +940,7 @@
           posse7: {
             name: "Rook the Sparrow",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Small, loud, and carries more ammunition than body weight.",
             cost: 1600000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -948,7 +948,7 @@
           posse8: {
             name: "Vex the Harrier",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Low passes, steady hands, and a beak full of surgical thread.",
             cost: 1675000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -956,7 +956,7 @@
           posse9: {
             name: "Nix the Tern",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Marks the ambush with a shriek the whole block can hear.",
             cost: 1750000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -964,7 +964,7 @@
           posse10: {
             name: "Tally the Owl",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Counts every hit out loud, which is somehow worse than the bullets.",
             cost: 1800000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -972,7 +972,7 @@
           posse11: {
             name: "Bolt the Shrike",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Impales a bandage where it is needed before you notice the wound.",
             cost: 1875000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -980,7 +980,7 @@
           posse12: {
             name: "Cinder the Plover",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Runs the beach beat and knows which cop just bought new shoes.",
             cost: 1950000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -988,7 +988,7 @@
           posse13: {
             name: "Dune the Falcon",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Dives out of the sun with the safety already off.",
             cost: 2025000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -996,7 +996,7 @@
           posse14: {
             name: "Fable the Kestrel",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Tells you the wing is fine while stitching it back on.",
             cost: 2125000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1004,7 +1004,7 @@
           posse15: {
             name: "Grit the Wren",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Tiny, relentless, and impossible to shake off the tail.",
             cost: 2200000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1012,7 +1012,7 @@
           posse16: {
             name: "Harrow the Raven",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Old debts, older guns, and a memory for licence plates.",
             cost: 2300000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1020,7 +1020,7 @@
           posse17: {
             name: "Ivy the Ibis",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Wraps a wing in oily bandages that somehow always hold.",
             cost: 2375000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1028,7 +1028,7 @@
           posse18: {
             name: "Jolt the Finch",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Vibrates at the first sign of a cruiser and never misses one.",
             cost: 2475000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1036,7 +1036,7 @@
           posse19: {
             name: "Kestrel the Heron",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Stands absolutely still, then fires once and walks away.",
             cost: 2575000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1044,7 +1044,7 @@
           posse20: {
             name: "Lark the Egret",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Sings while she works, which calms everyone except the target.",
             cost: 2675000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1052,7 +1052,7 @@
           posse21: {
             name: "Moss the Starling",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Moves with the flock and hears everything the flock says.",
             cost: 2775000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1060,7 +1060,7 @@
           posse22: {
             name: "Nettle the Crane",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Very long legs, very short temper, very illegal magazine.",
             cost: 2900000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1068,7 +1068,7 @@
           posse23: {
             name: "Onyx the Vulture",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Only patches you up so she can bill you twice.",
             cost: 3025000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1076,7 +1076,7 @@
           posse24: {
             name: "Pike the Magpie",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Steals the evidence before the detective finishes bagging it.",
             cost: 3125000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1084,7 +1084,7 @@
           posse25: {
             name: "Quill the Kite",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Writes his initials on the skyline with tracer rounds.",
             cost: 3250000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1092,7 +1092,7 @@
           posse26: {
             name: "Rust the Gull",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Fixes wings with fence wire and a soldering iron.",
             cost: 3400000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1100,7 +1100,7 @@
           posse27: {
             name: "Sable the Sparrow",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Knows which rooftop is a blind spot and who is selling it.",
             cost: 3525000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1108,7 +1108,7 @@
           posse28: {
             name: "Thistle the Harrier",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Rakes the street at knee height and never looks back.",
             cost: 3675000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1116,7 +1116,7 @@
           posse29: {
             name: "Umber the Tern",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Carries a full clinic in a gym bag and a backup in her beak.",
             cost: 3800000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1124,7 +1124,7 @@
           posse30: {
             name: "Vane the Owl",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Turns his head all the way round and tells you exactly who is behind.",
             cost: 3975000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1132,7 +1132,7 @@
           posse31: {
             name: "Wisp the Shrike",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Gone before the echo, with the magazine still smoking.",
             cost: 4125000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1140,7 +1140,7 @@
           posse32: {
             name: "Yarrow the Plover",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Bitter medicine, perfect stitches, no bedside manner.",
             cost: 4300000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1148,7 +1148,7 @@
           posse33: {
             name: "Zephyr the Falcon",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Rides the front of the storm and reports what it is carrying.",
             cost: 4450000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1156,7 +1156,7 @@
           posse34: {
             name: "Ash the Kestrel",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Flies through the smoke he made and shoots what is left.",
             cost: 4650000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1164,7 +1164,7 @@
           posse35: {
             name: "Bramble the Wren",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Thorny on the outside, surprisingly good with a splint.",
             cost: 4825000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1172,7 +1172,7 @@
           posse36: {
             name: "Cove the Raven",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Counts the boats in the marina and the cops on the dock.",
             cost: 5025000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1180,7 +1180,7 @@
           posse37: {
             name: "Drift the Ibis",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Never flies straight, never misses the same way twice.",
             cost: 5225000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1188,7 +1188,7 @@
           posse38: {
             name: "Ember the Finch",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Warms a torn wing with her own feathers until it sets.",
             cost: 5425000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1196,7 +1196,7 @@
           posse39: {
             name: "Flint the Heron",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Strikes a spark off the water to signal where the raid is.",
             cost: 5650000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1204,7 +1204,7 @@
           posse40: {
             name: "Gale the Egret",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Blows in from the coast with the props already spinning.",
             cost: 5875000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1212,7 +1212,7 @@
           posse41: {
             name: "Hollow the Starling",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Sews you shut with a song and a stolen staple gun.",
             cost: 6100000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1220,7 +1220,7 @@
           posse42: {
             name: "Ink the Crane",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Draws the patrol routes on a napkin and gets them right.",
             cost: 6350000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1228,7 +1228,7 @@
           posse43: {
             name: "Juniper the Vulture",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Picks the carcass clean and charges you for the parts.",
             cost: 6600000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1236,7 +1236,7 @@
           posse44: {
             name: "Mack the Sparrow",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Runs the back-alley clinic that fixes the birds the hospital will not.",
             cost: 6875000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1244,7 +1244,7 @@
           posse45: {
             name: "Echo the Harrier",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Circles the block twice and comes back with the whole layout.",
             cost: 7150000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1252,7 +1252,7 @@
           posse46: {
             name: "Sister the Tern",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Habits of a nun, arsenal of a warlord.",
             cost: 7425000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1260,7 +1260,7 @@
           posse47: {
             name: "Rook the Owl",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Night-shift bonesetter with an encyclopaedic knowledge of fractures.",
             cost: 7725000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1268,7 +1268,7 @@
           posse48: {
             name: "Vex the Shrike",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Tags the target with a shriek nobody else can hear.",
             cost: 8025000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1276,7 +1276,7 @@
           posse49: {
             name: "Nix the Plover",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Says no to everything except a full magazine.",
             cost: 8350000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1284,7 +1284,7 @@
           posse50: {
             name: "Tally the Falcon",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Marks every injury on a clipboard before she treats it.",
             cost: 8675000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1292,7 +1292,7 @@
           posse51: {
             name: "Bolt the Kestrel",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Beats the cruiser to the corner and sells the route back to you.",
             cost: 9025000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1300,7 +1300,7 @@
           posse52: {
             name: "Cinder the Wren",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Small-calibre, big-fire results, permanently singed eyebrows.",
             cost: 9400000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1308,7 +1308,7 @@
           posse53: {
             name: "Dune the Raven",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Drags you out of the sand and puts the wing back in its socket.",
             cost: 9775000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1316,7 +1316,7 @@
           posse54: {
             name: "Fable the Ibis",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Tells the precinct a story so good they stake out the wrong block.",
             cost: 10175000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1324,7 +1324,7 @@
           posse55: {
             name: "Grit the Finch",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Sand in the action, blood in the eye, still shooting.",
             cost: 10575000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1332,7 +1332,7 @@
           posse56: {
             name: "Harrow the Heron",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Wades in after the crash and hauls out whatever is still breathing.",
             cost: 11000000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1340,7 +1340,7 @@
           posse57: {
             name: "Ivy the Egret",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Climbs the light poles and counts the vans from above.",
             cost: 11425000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1348,7 +1348,7 @@
           posse58: {
             name: "Jolt the Starling",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Strafes in bursts too short to duck between.",
             cost: 11900000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1356,7 +1356,7 @@
           posse59: {
             name: "Kestrel the Crane",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Long reach, steady beak, infinite patience for a bad stitch.",
             cost: 12375000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1364,7 +1364,7 @@
           posse60: {
             name: "Lark the Vulture",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Sings the all-clear only when she is sure, which is rare.",
             cost: 12850000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1372,7 +1372,7 @@
           posse61: {
             name: "Moss the Magpie",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Buries the brass and remembers where, because it is worth money.",
             cost: 13375000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1380,7 +1380,7 @@
           posse62: {
             name: "Nettle the Kite",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Stings the wound shut and dares you to complain.",
             cost: 13900000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1388,7 +1388,7 @@
           posse63: {
             name: "Onyx the Gull",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Black-winged, black-listed, black-booked with every fence in Leonida.",
             cost: 14475000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1396,7 +1396,7 @@
           posse64: {
             name: "Pike the Sparrow",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Fights above his weight class on purpose.",
             cost: 15050000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1404,7 +1404,7 @@
           posse65: {
             name: "Quill the Harrier",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Writes the injury report in the air with a needle and thread.",
             cost: 15650000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1412,7 +1412,7 @@
           posse66: {
             name: "Rust the Tern",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Salted, weathered, and still the best spotter on the pier.",
             cost: 16275000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1420,7 +1420,7 @@
           posse67: {
             name: "Sable the Owl",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Hunts by sound and hits what she hears.",
             cost: 16925000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1428,7 +1428,7 @@
           posse68: {
             name: "Thistle the Shrike",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Barbed wire stitches, zero infection rate, do not ask.",
             cost: 17600000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1436,7 +1436,7 @@
           posse69: {
             name: "Umber the Plover",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Earth-toned and invisible until the report is already filed.",
             cost: 18300000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1444,7 +1444,7 @@
           posse70: {
             name: "Vane the Falcon",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Weathervane of violence: points wherever the shooting is.",
             cost: 19025000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1452,7 +1452,7 @@
           posse71: {
             name: "Wisp the Kestrel",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Barely there, already finished, wing reattached.",
             cost: 19800000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1460,7 +1460,7 @@
           posse72: {
             name: "Yarrow the Wren",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Counts heads on the roof and never loses the tally.",
             cost: 20575000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1468,7 +1468,7 @@
           posse73: {
             name: "Zephyr the Raven",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Fast, black, and gone before the report is written.",
             cost: 21400000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1476,7 +1476,7 @@
           posse74: {
             name: "Ash the Ibis",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Burns the wound closed and calls it field medicine.",
             cost: 22275000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1484,7 +1484,7 @@
           posse75: {
             name: "Bramble the Finch",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Nests in the billboard and watches the whole interchange.",
             cost: 23150000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1492,7 +1492,7 @@
           posse76: {
             name: "Cove the Heron",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Fishes the harbour for targets and shoots them in the shallows.",
             cost: 24075000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1500,7 +1500,7 @@
           posse77: {
             name: "Drift the Egret",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Floats in on the tide with a fresh roll of tape.",
             cost: 25050000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1508,7 +1508,7 @@
           posse78: {
             name: "Ember the Starling",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Moves in murmurations and reports in whispers.",
             cost: 26050000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1516,7 +1516,7 @@
           posse79: {
             name: "Flint the Crane",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "One spark, one salvo, one less pursuit unit.",
             cost: 27100000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1524,7 +1524,7 @@
           posse80: {
             name: "Gale the Vulture",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Smells a wreck from a mile out and arrives first with supplies.",
             cost: 28175000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1532,7 +1532,7 @@
           posse81: {
             name: "Hollow the Magpie",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Hollow bones full of stolen intel and better maps.",
             cost: 29300000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1540,7 +1540,7 @@
           posse82: {
             name: "Ink the Kite",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Signs the skyline in black smoke and calls it a signature.",
             cost: 30475000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1548,7 +1548,7 @@
           posse83: {
             name: "Juniper the Gull",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Gin-soaked bandages, ninety percent success rate.",
             cost: 31700000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1556,7 +1556,7 @@
           posse84: {
             name: "Mack the Owl",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Night watch on the payroll, daytime alibi included.",
             cost: 32950000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1564,7 +1564,7 @@
           posse85: {
             name: "Echo the Shrike",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Fires twice and lets the sound do the second volley.",
             cost: 34275000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1572,7 +1572,7 @@
           posse86: {
             name: "Sister the Plover",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Blesses the wing and then staples it.",
             cost: 35650000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1580,7 +1580,7 @@
           posse87: {
             name: "Rook the Falcon",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Checks the chessboard of the skyline and calls the next move.",
             cost: 37075000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1588,7 +1588,7 @@
           posse88: {
             name: "Vex the Kestrel",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Annoying on purpose, because it draws fire off you.",
             cost: 38550000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1596,7 +1596,7 @@
           posse89: {
             name: "Nix the Wren",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Refuses to lose a patient and refuses to be thanked.",
             cost: 40100000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1604,7 +1604,7 @@
           posse90: {
             name: "Tally the Raven",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Keeps the ledger on every cruiser, chopper and bribe.",
             cost: 41700000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1612,7 +1612,7 @@
           posse91: {
             name: "Bolt the Ibis",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Threads between the light poles at full chatter.",
             cost: 43375000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1620,7 +1620,7 @@
           posse92: {
             name: "Cinder the Finch",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Scorched feathers, clean sutures, endless patience.",
             cost: 45100000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1628,7 +1628,7 @@
           posse93: {
             name: "Dune the Heron",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Wades the shallows and watches the bridge traffic.",
             cost: 46925000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1636,7 +1636,7 @@
           posse94: {
             name: "Fable the Egret",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Tells the mark a story while the rounds are already in the air.",
             cost: 48800000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1644,7 +1644,7 @@
           posse95: {
             name: "Grit the Starling",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Chews the painkiller, spits the cap, gets to work.",
             cost: 50750000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1652,7 +1652,7 @@
           posse96: {
             name: "Harrow the Crane",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Surveys from the crane arm and never gives the same answer twice.",
             cost: 52750000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1660,7 +1660,7 @@
           posse97: {
             name: "Ivy the Vulture",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Climbs the updraft and drops on the roof of the getaway car.",
             cost: 55000000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1668,7 +1668,7 @@
           posse98: {
             name: "Jolt the Magpie",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Shocks the wing back to life, literally.",
             cost: 57000000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1676,7 +1676,7 @@
           posse99: {
             name: "Kestrel the Kite",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Hangs still in the wind and calls the ambush before it forms.",
             cost: 59250000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1684,7 +1684,7 @@
           posse100: {
             name: "Lark the Gull",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Sings the whole time and never misses a beat or a shot.",
             cost: 61750000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1692,7 +1692,7 @@
           posse101: {
             name: "Moss the Sparrow",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Grows her supplies in a rooftop garden, mostly legal.",
             cost: 64250000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1700,7 +1700,7 @@
           posse102: {
             name: "Nettle the Harrier",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Low, fast and prickly, with an eye for a tail.",
             cost: 66750000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1708,7 +1708,7 @@
           posse103: {
             name: "Onyx the Tern",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Dives black out of a black sky with the safety off.",
             cost: 69500000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1716,7 +1716,7 @@
           posse104: {
             name: "Pike the Owl",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Sees the tear in your wing in the dark before you feel it.",
             cost: 72250000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1724,7 +1724,7 @@
           posse105: {
             name: "Quill the Shrike",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Leaves a feather on the stakeout and knows who moved it.",
             cost: 75000000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1732,7 +1732,7 @@
           posse106: {
             name: "Rust the Plover",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Corroded barrels, reliable bursts, no ceremony.",
             cost: 78000000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1740,7 +1740,7 @@
           posse107: {
             name: "Sable the Falcon",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Drops in, splints, drops out, never says a word.",
             cost: 81250000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1748,7 +1748,7 @@
           posse108: {
             name: "Thistle the Kestrel",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Prickly temper, perfect eyesight, zero patience for a tail.",
             cost: 84500000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1756,7 +1756,7 @@
           posse109: {
             name: "Umber the Wren",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Buries herself in the brickwork and shoots out of it.",
             cost: 87750000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1764,7 +1764,7 @@
           posse110: {
             name: "Vane the Raven",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Reads the wind, then reads your wounds.",
             cost: 91500000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1772,7 +1772,7 @@
           posse111: {
             name: "Wisp the Ibis",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Almost invisible over the swamp and gone before the report.",
             cost: 95000000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1780,7 +1780,7 @@
           posse112: {
             name: "Yarrow the Finch",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Bitter, accurate, and generous with the trigger.",
             cost: 98750000,
             color: "#ffc6d8",
             accent: "#ff5c8a",
@@ -1788,7 +1788,7 @@
           posse113: {
             name: "Zephyr the Heron",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Arrives on the gust and stitches in the lull.",
             cost: 102750000,
             color: "#c6e0ff",
             accent: "#7a9aff",
@@ -1796,7 +1796,7 @@
           posse114: {
             name: "Ash the Egret",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Grey on grey, watching the overpass all night.",
             cost: 107000000,
             color: "#ffe6a0",
             accent: "#ffd24b",
@@ -1804,7 +1804,7 @@
           posse115: {
             name: "Bramble the Starling",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Tangles the pursuit in noise and picks them off.",
             cost: 111250000,
             color: "#e0c6ff",
             accent: "#a759ff",
@@ -1812,7 +1812,7 @@
           posse116: {
             name: "Cove the Crane",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Fishes you out of the bay and sets the wing on the dock.",
             cost: 115750000,
             color: "#9ecbff",
             accent: "#39e6ff",
@@ -1820,7 +1820,7 @@
           posse117: {
             name: "Drift the Vulture",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Smells the ambush before the ambush is planned.",
             cost: 120250000,
             color: "#ffd6a0",
             accent: "#ffb020",
@@ -1828,7 +1828,7 @@
           posse118: {
             name: "Ember the Magpie",
             role: 'Gunner',
-            blurb: "Rides your wing with a belt-fed uzi and no manners.",
+            blurb: "Hot brass, hotter temper, shiniest ammunition in the crew.",
             cost: 125000000,
             color: "#d8c6ff",
             accent: "#c8a2ff",
@@ -1836,7 +1836,7 @@
           posse119: {
             name: "Flint the Kite",
             role: 'Medic',
-            blurb: "Patches torn wings mid-air with dental floss and spite.",
+            blurb: "Strikes a spark, cauterises, moves on.",
             cost: 130000000,
             color: "#b8ffd0",
             accent: "#4dffa1",
@@ -1844,7 +1844,7 @@
           posse120: {
             name: "Gale the Gull",
             role: 'Lookout',
-            blurb: "Reads the ambush and fences the loot for extra cash.",
+            blurb: "Rides the storm front and calls the raid from three blocks out.",
             cost: 135250000,
             color: "#ffc6d8",
             accent: "#ff5c8a",

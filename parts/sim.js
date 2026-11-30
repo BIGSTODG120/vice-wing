@@ -219,9 +219,13 @@
         function setShopTab(name) {
           if (!shopPanels[name]) name = 'birds'
           shopTab = name
+          if (shopEl) shopEl.setAttribute('data-tab', name)
           for (var key in shopPanels) {
             if (shopPanels[key]) shopPanels[key].hidden = key !== name
-            if (shopTabs[key]) shopTabs[key].classList.toggle('on', key === name)
+            if (shopTabs[key]) {
+              shopTabs[key].classList.toggle('on', key === name)
+              shopTabs[key].setAttribute('aria-selected', key === name ? 'true' : 'false')
+            }
           }
         }
 

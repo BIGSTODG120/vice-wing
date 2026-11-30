@@ -1,21 +1,76 @@
-# Vice Wing
+<div align="center">
 
-A browser arcade game: twenty furious birds tear through ten neon Leonida zones,
-dive-bomb destructible skyscrapers, chain exploding barrels, charge a rage
-ultimate, and flatten a zone boss every 1,000 meters while a five-star police
-escalation closes in. Everything — art, physics, audio — is generated in code.
-`index.html` is a complete, self-contained game (canvas, inline CSS, inline
-JavaScript, synthesized Web Audio); there are no image, font, or audio
-downloads.
+# VICE WING
 
-## Run
+**Twenty furious birds. Ten Leonida zones. One skyline with a grudge.**
+
+A browser arcade game in a single HTML file. Canvas, Web Audio, zero image,
+font or audio downloads. Fly it, wreck it, fence the proceeds.
+
+[**▶ PLAY IT NOW**](https://bigstodg120.github.io/vice-wing/) ·
+[Production build](https://vicewing.freebuff.site/) ·
+[**Watch the 40-second walkthrough**](media/vice-wing-walkthrough.mp4)
+
+[![Vice Wing walkthrough](media/walkthrough-poster.jpg)](media/vice-wing-walkthrough.mp4)
+
+</div>
+
+---
+
+## The 40-second pitch
+
+You are a bird with a criminal record. The city is destructible. The police
+escalate. The shop is worse than the crime.
+
+| | |
+| --- | --- |
+| **Flap** | Space, click or tap |
+| **Dive-bomb** | Hold — a fiery nose-dive that goes *through* glass towers |
+| **Ultimate** | `E` when the rage meter fills |
+| **Black Market** | 120 birds, 600 parts, 120 hired wings, 120 contraband items, 120 codes, 120 medals |
+| **Heat** | Five stars. Cruisers, vans, choppers, snipers, jets, orbital strikes |
+
+Everything is generated in code at load time — the skyline, the birds, the
+explosions, the radio, the mugshot on the busted screen. `index.html` is the
+whole game.
+
+## Watch the walkthrough
+
+[`media/vice-wing-walkthrough.mp4`](media/vice-wing-walkthrough.mp4) — 40
+seconds, 1280×720, silent, 30 fps.
+
+| Time | What you are looking at |
+| --- | --- |
+| 0:00 | Title card |
+| 0:04 | Ocean Drive, 1986 — flying, crew on the wing |
+| 0:08 | Bird select: twenty felons, twenty ultimates |
+| 0:12 | The Coop Chop-Shop — 600 parts, five tiers each |
+| 0:16 | The Posse — 120 hired wings, every one with its own line |
+| 0:20 | Contraband Locker — one run, then it is gone |
+| 0:24 | Cheat Codes — 120 of them, all stackable |
+| 0:28 | Medal Board — 120 lifetime records |
+| 0:32 | Busted: three stars, a destruction report and a mugshot |
+| 0:36 | Where to play |
+
+## Why it exists
+
+A love letter to **Vice City** and to the **GTA VI** trailer that made a whole
+state look like a sunset with a body count — the Leonida skyline, the five-star
+escalation, the radio dial, the shop that sells you illegal parts with a
+straight face. None of it borrowed: no art, no audio, no code, no assets.
+
+Full design notes and the inspiration map:
+[**INSPIRATION.md**](INSPIRATION.md).
+
+## Run it locally
 
 ```sh
 bun install
 bun run dev
 ```
 
-Open the printed loopback URL.
+Open the printed loopback URL. No build step is needed to play — you can also
+just open `index.html` directly.
 
 ## Controls
 
@@ -73,14 +128,13 @@ reward per lap, so deep runs stay lethal.
 ## The Coop Chop-Shop
 
 **120 chop-shop lines, 600 upgrade items** — five tiers each. The first 26 are
-the hand-written lines below (Gunsmith, Reactive Shield, Hype Machine, Chaos
-Dial, Zone Charts, Ammo Belt, Aerodynamics, Demolition Permit, Afterburner and
-the rest); the other 94 are boost parts (Yolk Works, Jet Nest, Bribe Desk, Fence
-Rates, Railgun Works...) that each feed one existing stat half a level per
-tier, so every purchase still moves the game.
+the hand-written lines below; the other 94 are boost parts (Yolk Works, Jet
+Nest, Bribe Desk, Fence Rates, Railgun Works...) that each feed one existing
+stat half a level per tier, so every purchase still moves the game. Every line
+has its own five tier names and its own blurb — nothing in the catalogue repeats.
 
 Prices climb all the way down the list: the cheapest kit is $7,500 and the last
-prototype tier of the final line is **over $160,000,000**.
+prototype tier of the final line is **over $161,000,000**.
 
 | Upgrade | Effect | Tier 1 → Tier 5 |
 | --- | --- | --- |
@@ -116,35 +170,43 @@ Don Corvus $1,950,000, and the last birds in the roster reach $13,000,000.
 
 ## The Posse
 
-**120 hireable wingmen**, priced from $465,000 up to roughly $136,000,000. The
+**120 hireable wingmen**, priced from $465,000 up to roughly $135,000,000. The
 six cheapest hired birds physically fly with you — Gunners fire homing bursts,
 Medics patch a wing every 16 seconds, Lookouts add to every payout — and the
 rest of the payroll pays 2% of your take each instead of crowding the screen.
 Flyers peel off when a hostile round gets close and rejoin a few seconds later.
+
+Every hire has its own name and its own line; no two share a blurb.
 
 | Crew | Role | Price |
 | --- | --- | --- |
 | Mack the Magpie | Gunner | $465,000 |
 | Sister Sparrow | Medic | $850,000 |
 | Echo the Owl | Lookout | $1,300,000 |
+| Mako the Magpie | Gunner | $1,425,000 |
 
 ## Contraband locker
 
-**120 one-run items**, sorted cheapest first, from $240,000 to roughly
-$480,000,000. Each purchase is armed immediately and burned at the next launch,
-so they stack into a single absurd run: a Rigged Cage (+2 wings), a Briefcase of Bribes (half heat), the Hit List
-(three stars, +80% pay), a Golden Parachute, a Nitro Drum, a Smoke Machine
-(dock fog), a Storm Cell, a Supply Drop (three crates at launch), a Back-Alley
-Clinic revive, a Riot Kit (chaos ×3), a Plate Carrier, a Vault Key (double pay,
--1 wing), the Atlas of Leonida (start three zones deep), a Black Gala invite
-(no chaos, +25% pay), a Titanium Spine, a Power Surge, Grid Down (the run opens
-in a blackout), Gold Plating, the Deep Atlas (start five zones deep) and an
-Armada Beacon (double chaos, +30% pay).
+**120 one-run items**, sorted cheapest first, from $240,000 to
+$481,000,000. Each purchase is armed immediately and burned at the next launch,
+so they stack into a single absurd run: a Rigged Cage (+2 wings), a Briefcase
+of Bribes (half heat), the Hit List (three stars, +80% pay), a Golden
+Parachute, a Nitro Drum, a Smoke Machine (dock fog), a Storm Cell, a Supply
+Drop (three crates at launch), a Back-Alley Clinic revive, a Riot Kit
+(chaos ×3), a Plate Carrier, a Vault Key (double pay, -1 wing), the Atlas of
+Leonida (start three zones deep), a Black Gala invite (no chaos, +25% pay), a
+Titanium Spine, a Power Surge, Grid Down (the run opens in a blackout), Gold
+Plating, the Deep Atlas (start five zones deep) and an Armada Beacon (double
+chaos, +30% pay).
+
+Prices were ranked by what the effect actually does — pay first, then wings,
+revives, crates, stars, start depth, chaos, heat, speed and weather — so the
+$481,000,000 ceiling sits on **Gala Pass V** (pay ×2.65), not on a fog canister.
 
 ## Weather
 
 Each zone carries its own weather: clear skies over Ocean Drive, neon rain on
-Starfish Island, drifting ember ash in the swamps, and an electric storm with
+Starfish Island, drifting ember ash in the swamps, an electric storm with
 lightning flashes downtown, and dock fog rolling through Port Vice. Weather is
 cosmetic but changes the read of every skyline; the Fog Bank and Storm Cell
 contraband and the `FOGBANK` / `STORMFRONT` codes force it on demand.
@@ -163,8 +225,8 @@ and the Black Gala switch it off entirely.
 
 **120 lifetime medals** track runs, banked cash, towers flattened, barrels
 detonated, bosses, ultimates, best chain, best distance, best zone, chaos
-events, five-star heat, single-run paydays and a full posse. The medal board lives in the Black Market, and unlocks pop a toast
-mid-run.
+events, five-star heat, single-run paydays and a full posse. The medal board
+lives in the Black Market, and unlocks pop a toast mid-run.
 
 Every bust also prints a **destruction report**: towers, shacks and signs,
 barrels, pursuit units, bosses and your best chain for that run.
@@ -195,17 +257,16 @@ first eight mid-flight without pausing.
 | — | `RAINBOW` | Rainbow exhaust wake |
 | — | `LASEREYES` | Automatic eye-beams |
 
-The first eight also map to keys **1-8**; all sixty are available from the
-console and the market tab. The other 44 are stackable modifiers — gravity,
-speed, heat, crater, wings, turret cadence, coin value, crate cadence, weather
-locks and instant wanted levels — including `ZEROG`, `OVERDRIVE`, `TRUSTFUND`,
-`PAWNSTAR`, `BUBBLEBIRD`, `IRONWINGS`, `MOUSEBIRD`, `BIGUNIT`, `NUKEBIRD`,
-`GATLING`, `DEATHRAY`, `COINSTORM`, `STORMFRONT`, `MONSOON`, `ASHES`,
-`PANICBUTTON`, `CLEANHEAT`, `HEATWAVE`, `LUCKYBIRD`, `UNLUCKY`, `FRAGILE`,
-`RAGEMODE`, `FURYWING`, `GUNWING`, `SKYHIGH`, `LOWRIDER`, `CASHOUT`,
-`HIGHROLLER`, `STEALTH`, `NOFLY`, `CITYHALL`, `MINITOWN`, `GLOWBIRD`,
-`NEONBIRD`, `ZENMODE`, `MAYHEM`, `PINPRICK`, `ANVIL`, `METROPOLIS`, `TOURIST`,
-`BRICKBIRD`, `FEATHERWEIGHT`, `SUNDAYDRIVE` and `PEASHOOTER`.
+The other codes are stackable modifiers — gravity, speed, heat, crater, wings,
+turret cadence, coin value, crate cadence, weather locks and instant wanted
+levels — including `ZEROG`, `OVERDRIVE`, `TRUSTFUND`, `PAWNSTAR`, `BUBBLEBIRD`,
+`IRONWINGS`, `MOUSEBIRD`, `BIGUNIT`, `NUKEBIRD`, `GATLING`, `DEATHRAY`,
+`COINSTORM`, `STORMFRONT`, `MONSOON`, `ASHES`, `PANICBUTTON`, `CLEANHEAT`,
+`HEATWAVE`, `LUCKYBIRD`, `UNLUCKY`, `FRAGILE`, `RAGEMODE`, `FURYWING`,
+`GUNWING`, `SKYHIGH`, `LOWRIDER`, `CASHOUT`, `HIGHROLLER`, `STEALTH`, `NOFLY`,
+`CITYHALL`, `MINITOWN`, `GLOWBIRD`, `NEONBIRD`, `ZENMODE`, `MAYHEM`, `PINPRICK`,
+`ANVIL`, `METROPOLIS`, `TOURIST`, `BRICKBIRD`, `FEATHERWEIGHT`, `SUNDAYDRIVE`
+and `PEASHOOTER`.
 
 ## Rules
 
@@ -219,8 +280,19 @@ locks and instant wanted levels — including `ZEROG`, `OVERDRIVE`, `TRUSTFUND`,
   armored vans, three adds helicopters, four adds snipers and gunships, and
   five brings fighter jets and orbital strikes.
 
-Best damage, cash, owned birds, shop levels and equipped cheats are stored
-locally.
+Best damage, cash, owned birds, shop levels, crew, contraband and equipped
+cheats are stored locally.
+
+## Where it is hosted
+
+| Host | URL | What it is |
+| --- | --- | --- |
+| GitHub Pages | <https://bigstodg120.github.io/vice-wing/> | Straight off `main` — the repo *is* the game |
+| Sites (production) | <https://vicewing.freebuff.site/> | Managed production deployment |
+| Sites (preview) | <https://vice-wing-d1xsoe-preview.freebuff.site/> | Preview environment |
+
+Because the game is one self-contained `index.html`, GitHub Pages serves it with
+no build step at all.
 
 ## Verify
 
@@ -237,3 +309,12 @@ node scripts/check-vice-runtime.mjs
 Freebuff auth, and D1 leaderboard code (`src/worker/index.ts`,
 `src/game/physics.ts`, `tests/`) so the build and checks stay wired up for
 deployment. The Vice Wing page itself does not use those endpoints.
+
+---
+
+<div align="center">
+
+**VICE WING** — unofficial fan homage. Not affiliated with Rockstar Games or
+Take-Two Interactive. Every pixel and every note is generated in code.
+
+</div>

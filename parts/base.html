@@ -11,7 +11,7 @@
       name="description"
       content="Vice Wing — a destructible GTA-style arcade flight through four Leonida zones. Dive-bomb voxel skyscrapers, fire a rage ultimate, dodge a five-star police escalation, and flatten four zone bosses."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <title>Vice Wing</title>
     <style>
       :root {
@@ -486,27 +486,147 @@
         color: rgba(126, 231, 255, 0.75);
       }
       .shop-tabs {
-        display: flex;
-        gap: 6px;
-        margin: 12px 0 6px;
-        flex-wrap: wrap;
+        counter-reset: tab;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin: 12px 0 2px;
+        padding: 4px;
+        border-radius: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.035) 0 5px,
+            rgba(255, 255, 255, 0) 5px 11px
+          ),
+          rgba(5, 2, 12, 0.6);
       }
       .shop-tab {
-        flex: 1 1 auto;
-        padding: 8px 9px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.04);
-        color: rgba(255, 225, 242, 0.7);
-        font: 700 9px/1 var(--mono);
-        letter-spacing: 0.1em;
+        --accent: #ffc24b;
+        position: relative;
+        padding: 9px 7px 8px;
+        border: 0;
+        clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 225, 242, 0.6);
+        font: 800 9px/1 var(--mono);
+        letter-spacing: 0.09em;
         text-transform: uppercase;
+        text-align: center;
         cursor: pointer;
+        transition:
+          color 0.14s,
+          background 0.14s;
+      }
+      .shop-tab::before {
+        counter-increment: tab;
+        content: '0' counter(tab);
+        margin-right: 5px;
+        opacity: 0.5;
+      }
+      .shop-tab:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.11);
       }
       .shop-tab.on {
-        color: #2a1a02;
-        background: var(--gold);
-        border-color: var(--gold);
+        color: #150410;
+        background: var(--accent);
+      }
+      .shop-tab.on::before {
+        opacity: 0.7;
+      }
+      .shop-tab:focus-visible {
+        outline: 2px solid #7ef3ff;
+        outline-offset: 2px;
+      }
+      #tab-birds {
+        --accent: #39e6ff;
+      }
+      #tab-upgrades {
+        --accent: #ffc24b;
+      }
+      #tab-crew {
+        --accent: #c8a2ff;
+      }
+      #tab-cheats {
+        --accent: #9dff6b;
+      }
+      #tab-medals {
+        --accent: #ff2f92;
+      }
+      #tab-contraband {
+        --accent: #ff8a3c;
+      }
+      #shop[data-tab='birds'] {
+        --panel-accent: #39e6ff;
+        --panel-line: rgba(57, 230, 255, 0.34);
+      }
+      #shop[data-tab='parts'] {
+        --panel-accent: #ffc24b;
+        --panel-line: rgba(255, 194, 75, 0.34);
+      }
+      #shop[data-tab='crew'] {
+        --panel-accent: #c8a2ff;
+        --panel-line: rgba(200, 162, 255, 0.34);
+      }
+      #shop[data-tab='cheats'] {
+        --panel-accent: #9dff6b;
+        --panel-line: rgba(157, 255, 107, 0.34);
+      }
+      #shop[data-tab='medals'] {
+        --panel-accent: #ff2f92;
+        --panel-line: rgba(255, 47, 146, 0.34);
+      }
+      #shop[data-tab='contraband'] {
+        --panel-accent: #ff8a3c;
+        --panel-line: rgba(255, 138, 60, 0.34);
+      }
+      #shop .shop-card {
+        border-color: var(--panel-line, rgba(255, 88, 176, 0.4));
+        box-shadow:
+          inset 0 0 0 1px rgba(57, 230, 255, 0.08),
+          0 26px 70px rgba(0, 0, 0, 0.6),
+          0 0 60px var(--panel-line, rgba(255, 47, 146, 0.22));
+      }
+      .panel-head {
+        margin: 14px 0 6px;
+        padding: 0 0 7px;
+        border-bottom: 1px solid var(--panel-line, rgba(255, 255, 255, 0.1));
+        text-align: left;
+      }
+      .panel-kicker {
+        margin: 0 0 5px;
+        font: 800 7.5px/1 var(--mono);
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--panel-accent, #ffc24b);
+      }
+      .shop-panel h3 {
+        margin: 0 0 4px;
+        font: 900 clamp(17px, 4.6vw, 22px) / 0.98 var(--sans);
+        letter-spacing: -0.025em;
+        text-transform: uppercase;
+        color: #fff;
+        text-align: left;
+      }
+      .panel-line {
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.4;
+        color: rgba(255, 214, 236, 0.58);
+      }
+      .credit {
+        margin: 16px 0 0;
+        padding-top: 11px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font: 500 9.5px/1.45 var(--mono);
+        letter-spacing: 0.03em;
+        color: rgba(255, 214, 236, 0.42);
+      }
+      .credit b {
+        color: rgba(255, 194, 75, 0.72);
+        font-weight: 700;
       }
       .shop-note {
         margin: 8px 0 0;
@@ -814,6 +934,11 @@
           </button>
         </div>
         <p class="best">Best damage <b data-best>$0</b></p>
+        <p class="credit">
+          A love letter to <b>Vice City</b> and to the <b>GTA VI</b> trailer that
+          made a whole state look like a sunset with a body count. Built from
+          scratch: no borrowed art, audio or code.
+        </p>
       </section>
 
       <section class="card" id="panel-over" hidden>
@@ -854,7 +979,7 @@
       </section>
     </div>
 
-    <div id="shop" hidden>
+    <div id="shop" data-tab="birds" hidden>
       <section class="card shop-card" role="dialog" aria-label="Black Market">
         <div class="shop-head">
           <h2>Black Market</h2>
@@ -896,42 +1021,69 @@
           </button>
         </div>
         <div class="shop-panel" id="shop-panel-birds">
-          <h3>Birds</h3>
+          <div class="panel-head">
+            <p class="panel-kicker">Twenty birds · one skyline</p>
+            <h3>Pick your felon</h3>
+            <p class="panel-line">
+              Every bird flies differently: its own passive, its own ultimate,
+              its own reason to be angry.
+            </p>
+          </div>
           <div class="shop-list" id="shop-birds"></div>
         </div>
         <div class="shop-panel" id="shop-panel-upgrades" hidden>
-          <h3>The Coop Chop-Shop</h3>
+          <div class="panel-head">
+            <p class="panel-kicker">600 parts · five tiers each</p>
+            <h3>The Coop Chop-Shop</h3>
+            <p class="panel-line">
+              120 upgrade lines, from a $7,500 crate to a $161,000,000
+              prototype. Nothing here is street legal.
+            </p>
+          </div>
           <div class="shop-list" id="shop-upgrades"></div>
         </div>
         <div class="shop-panel" id="shop-panel-crew" hidden>
-          <h3>The Posse</h3>
-          <p class="shop-note">
-            Hired birds fly with you every run, all at once. The Gunner shoots,
-            the Medic patches wings, the Lookout fences loot.
-          </p>
+          <div class="panel-head">
+            <p class="panel-kicker">120 hired wings · payroll never sleeps</p>
+            <h3>The Posse</h3>
+            <p class="panel-line">
+              The six cheapest fly beside you — Gunners fire, Medics patch,
+              Lookouts fence. Everyone else takes 2% and stays off screen.
+            </p>
+          </div>
           <div class="shop-list" id="shop-crew"></div>
         </div>
         <div class="shop-panel" id="shop-panel-medals" hidden>
-          <h3>Medal Board</h3>
-          <p class="shop-note">
-            Lifetime records, kept in the save. Earned medals stay forever.
-          </p>
+          <div class="panel-head">
+            <p class="panel-kicker">120 lifetime records</p>
+            <h3>Medal Board</h3>
+            <p class="panel-line">
+              Everything you have ever wrecked, counted. They are kept in the
+              save and they never come off.
+            </p>
+          </div>
           <div class="shop-list" id="shop-medals"></div>
         </div>
         <div class="shop-panel" id="shop-panel-contraband" hidden>
-          <h3>Contraband Locker</h3>
-          <p class="shop-note">
-            One-run gear. Everything you buy is armed right away and burned on
-            your next launch, so stack as much as you can afford.
-          </p>
+          <div class="panel-head">
+            <p class="panel-kicker">One run · burned at launch</p>
+            <h3>Contraband Locker</h3>
+            <p class="panel-line">
+              Buy it, arm it, lose it. Everything fires at once, so stack as
+              much as you can carry.
+            </p>
+          </div>
           <div class="shop-list" id="shop-contraband"></div>
         </div>
         <div class="shop-panel" id="shop-panel-cheats" hidden>
-          <h3>Cheat Codes</h3>
-          <p class="shop-note">
-            Type a code, or press <b>X</b> mid-run for the console. Switch on
-            as many as you like — they all stay equipped at once.
-          </p>
+          <div class="panel-head">
+            <p class="panel-kicker">120 codes · all of them stack</p>
+            <h3>Cheat Codes</h3>
+            <p class="panel-line">
+              Type a code, or press <b>X</b> mid-run for the console. They stay
+              equipped forever and they all run at once.
+            </p>
+          </div>
           <div class="cheat-entry">
             <input
               id="cheat-shop-input"
